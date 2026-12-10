@@ -33,6 +33,20 @@ async def closeClient(client: AbstractClient):
     await client.close()
 
 
+def run_example(name: str, call, client: AbstractClient) -> None:
+    """Runs one example and closes its client, both in the same event loop."""
+
+    async def main():
+        start = time.perf_counter()
+        try:
+            await call()
+            logger.info(f"{name}: {(time.perf_counter() - start) * 1000:.0f} ms")
+        finally:
+            await closeClient(client=client)
+
+    asyncio.run(main())
+
+
 class STLSettings(TypedDict, total=False):
     binary: bool
 
@@ -131,11 +145,7 @@ def create_model_1():
         await save_different_formats(api, "Model1")
 
     client = createClient()
-    loop = asyncio.get_event_loop()
-    start = time.perf_counter()
-    loop.run_until_complete(call())
-    logger.info(f"Model1: {(time.perf_counter() - start) * 1000:.0f} ms")
-    loop.run_until_complete(closeClient(client=client))
+    run_example("Model1", call, client)
 
 
 def create_model_2():
@@ -171,11 +181,7 @@ def create_model_2():
         await save_different_formats(api, "Model2")
 
     client = createClient()
-    loop = asyncio.get_event_loop()
-    start = time.perf_counter()
-    loop.run_until_complete(call())
-    logger.info(f"Model2: {(time.perf_counter() - start) * 1000:.0f} ms")
-    loop.run_until_complete(closeClient(client=client))
+    run_example("Model2", call, client)
 
 
 def create_model_3():
@@ -207,11 +213,7 @@ def create_model_3():
         await save_different_formats(api, "Model3")
 
     client = createClient()
-    loop = asyncio.get_event_loop()
-    start = time.perf_counter()
-    loop.run_until_complete(call())
-    logger.info(f"Model3: {(time.perf_counter() - start) * 1000:.0f} ms")
-    loop.run_until_complete(closeClient(client=client))
+    run_example("Model3", call, client)
 
 
 def create_model_4():
@@ -232,11 +234,7 @@ def create_model_4():
         await save_different_formats(api, "Model4")
 
     client = createClient()
-    loop = asyncio.get_event_loop()
-    start = time.perf_counter()
-    loop.run_until_complete(call())
-    logger.info(f"Model4: {(time.perf_counter() - start) * 1000:.0f} ms")
-    loop.run_until_complete(closeClient(client=client))
+    run_example("Model4", call, client)
 
 
 def create_model_5():
@@ -287,11 +285,7 @@ def create_model_5():
         await save_different_formats(api, "Model5")
 
     client = createClient()
-    loop = asyncio.get_event_loop()
-    start = time.perf_counter()
-    loop.run_until_complete(call())
-    logger.info(f"Model5: {(time.perf_counter() - start) * 1000:.0f} ms")
-    loop.run_until_complete(closeClient(client=client))
+    run_example("Model5", call, client)
 
 
 def create_model_6():
@@ -323,11 +317,7 @@ def create_model_6():
         await save_different_formats(api, "Model6")
 
     client = createClient()
-    loop = asyncio.get_event_loop()
-    start = time.perf_counter()
-    loop.run_until_complete(call())
-    logger.info(f"Model6: {(time.perf_counter() - start) * 1000:.0f} ms")
-    loop.run_until_complete(closeClient(client=client))
+    run_example("Model6", call, client)
 
 
 def create_model_7():
@@ -879,11 +869,7 @@ def create_model_7():
         await save_different_formats(api, "Model7")
 
     client = createClient()
-    loop = asyncio.get_event_loop()
-    start = time.perf_counter()
-    loop.run_until_complete(call())
-    logger.info(f"Model7: {(time.perf_counter() - start) * 1000:.0f} ms")
-    loop.run_until_complete(closeClient(client=client))
+    run_example("Model7", call, client)
 
 
 def run_examples():
