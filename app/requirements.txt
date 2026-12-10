@@ -1,6 +1,6 @@
 setuptools>=61.0.0
 pyvistaqt
 PyQt5
-https://awvstatic.com/classcad/download/release/21.1.0/py/classcad_api_py-21.1.0-py3-none-any.whl
-https://awvstatic.com/classcad/download/release/21.1.0/py/classcad_api_py_connector-0.0.96-py3-none-any.whl
+https://awvstatic.com/classcad/download/release/21.3.0/py/classcad_api_py-21.3.0-py3-none-any.whl
+https://awvstatic.com/classcad/download/release/21.3.0/py/classcad_api_py_connector-0.0.536-py3-none-any.whl
 -e ../classcadpyvista
